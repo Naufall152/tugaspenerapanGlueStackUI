@@ -5,6 +5,8 @@ import Button from "./components/button";
 import Separator from "./components/separator";
 import List from "./screens/list";
 import Article from "./screens/article";
+import { GluestackUIProvider } from "@gluestack-ui/themed";
+import { config } from "@gluestack-ui/config";
 
 const App = () => {
   const [page, setPage] = useState("list");
@@ -26,18 +28,20 @@ const App = () => {
   );
 
   return (
-    <DrawerLayoutAndroid
-      ref={drawer}
-      drawerWidth={300}
-      drawerPosition="left"
-      renderNavigationView={navigationView}
-    >
-      <StatusBar backgroundColor="#AA0002" barStyle="light-content" />
-      <View style={{ flex: 1, backgroundColor: "#fff" }}>
-        <Header drawer={drawer} />
-        {page === "list" ? <List /> : page === "article" ? <Article /> : null}
-      </View>
-    </DrawerLayoutAndroid>
+    <GluestackUIProvider config={config}>
+      <DrawerLayoutAndroid
+        ref={drawer}
+        drawerWidth={300}
+        drawerPosition="left"
+        renderNavigationView={navigationView}
+      >
+        <StatusBar backgroundColor="#AA0002" barStyle="light-content" />
+        <View style={{ flex: 1, backgroundColor: "#fff" }}>
+          <Header drawer={drawer} />
+          {page === "list" ? <List /> : page === "article" ? <Article /> : null}
+        </View>
+      </DrawerLayoutAndroid>
+    </GluestackUIProvider>
   );
 };
 

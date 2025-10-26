@@ -2,14 +2,16 @@ import React, { useState } from "react";
 import {
   FlatList,
   Image,
-  Text,
   TouchableOpacity,
-  View,
-  StyleSheet,
   Modal,
-  Button,
   ScrollView,
 } from "react-native";
+import { 
+  Box, 
+  Text, 
+  Button, 
+  ButtonText 
+} from "@gluestack-ui/themed";
 
 const datas = [
   {
@@ -19,7 +21,7 @@ const datas = [
     image:
       "https://b3338070.smushcdn.com/3338070/wp-content/uploads/bfi_thumb/telkom-indonesia-7g41cvdgogl9rhsj4xajruxo4gwvtple82g3pv6nyhc.jpg?lossy=2&strip=1&webp=1",
     description:
-      "Surabaya, Agustus 2024 – PT Telkom Indonesia mengadakan acara site visit untuk implementasi Digital Culture yang bertempat di Aula Telkom University Surabaya pada hari Jumat (23/08/2024). Acara ini merupakan bagian dari rangkaian program Satyalancana Wira Karya  yang dinilai langsung oleh Kementerian Komunikasi dan Informatika. Acara dimulai di Telkom Landmark Tower Surabaya dan dilanjutkan dengan kunjungan ke empat pameran inovasi, tiga di antaranya merupakan hasil karya PT Telkom Indonesia, sementara satu inovasi lainnya adalah hasil dari mahasiswa Telkom University Surabaya dengan pendanaan dari PT Telkom Indonesia. Pameran ini menunjukkan komitmen Telkom Indonesia dalam mendorong inovasi dan penerapan budaya digital di berbagai sektor, termasuk pendidikan.",
+      "Surabaya, Agustus 2024 – PT Telkom Indonesia mengadakan acara site visit untuk implementasi Digital Culture di Aula Telkom University Surabaya",
     date: "27 Agustus 2024",
   },
   {
@@ -28,7 +30,7 @@ const datas = [
     image:
       "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/08/kekayaan-intelektual-1200x600.jpg?lossy=2&strip=1&webp=1",
     description:
-      "Surabaya, Agustus 2024 – Tak henti berkarya dan berguna dalam masyarakat, kali ini Telkom University Surabaya menunjukkan komitmennya dalam pengabdian masyarakat dengan mengimplementasikan sistem mixer audio digital di Masjid Al Hidayah, Surabaya pada Juli (28/07/2024). Sebagai bagian dari program pengabdian masyarakat yang bertujuan untuk meningkatkan kualitas suara dan kenyamanan jamaah saat beribadah.s. Implementasi mixer audio digital ini dilakukan oleh tim dosen dan mahasiswa dan dosen dari Program Studi S1 Teknik Komputer yang temasuk dalam Fakultas Teknik Elektro. Tim ini diketuai oleh Pangestu Widodo, S.T., M.Kom, dengan beranggotakan 3 dosen yaitu Dr. Mohammad Yanuar Hariyawan, S.T., M.T., Aulia Rahma Annisa, S.ST., M.T., Hendy Briantoro, S.ST., M.T., Ph.D.. Dan tim ini juga dibantu oleh 2 mahasiswa yaitu Naufal Zakariya dan Muhammad Rizal Firmansyah.",
+      "Surabaya, Agustus 2024 – Telkom University Surabaya menunjukkan komitmennya dalam pengabdian masyarakat",
     date: "6 Agustus 2024",
   },
   {
@@ -122,16 +124,21 @@ const List = () => {
   };
 
   const renderItem = ({ item }) => (
-    <TouchableOpacity style={styles.view} onPress={() => handlePress(item)}>
-      <View>
-        <Image source={{ uri: item.image }} style={styles.image} />
-        <Text style={styles.text}>{item.title}</Text>
-      </View>
+    <TouchableOpacity onPress={() => handlePress(item)}>
+      <Box p="$4" borderBottomWidth={1} borderBottomColor="$gray300">
+        <Image
+          source={{ uri: item.image }}
+          style={{ width: "100%", height: 200, borderRadius: 10 }}
+        />
+        <Text fontSize="$lg" mt="$2" fontWeight="$bold" color="$black">
+          {item.title}
+        </Text>
+      </Box>
     </TouchableOpacity>
   );
 
   return (
-    <View style={{ flex: 1 }}>
+    <Box flex={1} bg="$white">
       <FlatList
         data={datas}
         renderItem={renderItem}
@@ -144,100 +151,79 @@ const List = () => {
         visible={modalVisible}
         onRequestClose={() => setModalVisible(false)}
       >
-        <View style={styles.modalBackground}>
-          <View style={styles.modalContainer}>
+        <Box
+          flex={1}
+          justifyContent="center"
+          alignItems="center"
+          bg="rgba(0,0,0,0.5)"
+        >
+          <Box
+            w="85%"
+            maxH="80%"
+            bg="$white"
+            rounded="$2xl"
+            p="$4"
+            elevation={5}
+          >
             <ScrollView showsVerticalScrollIndicator={false}>
               {selectedItem && (
                 <>
-                  <View style={styles.imageContainer}>
+                  <Box position="relative" mb="$3">
                     <Image
                       source={{ uri: selectedItem.image }}
-                      style={styles.modalImage}
+                      style={{
+                        width: "100%",
+                        height: 180,
+                        borderRadius: 10,
+                      }}
                     />
-                    <Text style={styles.imageDate}>{selectedItem.date}</Text>
-                  </View>
+                    <Box
+                      position="absolute"
+                      bottom={8}
+                      left={10}
+                      bg="rgba(0,0,0,0.6)"
+                      px="$2"
+                      py="$1"
+                      rounded="$sm"
+                    >
+                      <Text fontSize="$xs" color="$white">
+                        {selectedItem.date}
+                      </Text>
+                    </Box>
+                  </Box>
 
-                  <Text style={styles.modalTitle}>{selectedItem.title}</Text>
-                  <Text style={styles.modalDescription}>
+                  {/* Judul */}
+                  <Text
+                    fontSize="$lg"
+                    fontWeight="$bold"
+                    textAlign="center"
+                    mb="$2"
+                    color="$black"
+                  >
+                    {selectedItem.title}
+                  </Text>
+                  <Text fontSize="$sm" textAlign="justify" color="$gray700">
                     {selectedItem.description}
                   </Text>
                 </>
               )}
-              <View style={{ marginTop: 20 }}>
+              <Box mt="$4" alignItems="center">
                 <Button
-                  title="Tutup"
+                  bg="#AA0002"
+                  rounded="$lg"
+                  w="40%"
                   onPress={() => setModalVisible(false)}
-                  color="#AA0002"
-                />
-              </View>
+                >
+                  <ButtonText color="$white">Tutup</ButtonText>
+                </Button>
+              </Box>
             </ScrollView>
-          </View>
-        </View>
+          </Box>
+        </Box>
       </Modal>
-    </View>
+    </Box>
   );
 };
 
-const styles = StyleSheet.create({
-  view: {
-    padding: 15,
-    borderBottomColor: "#dddddd",
-    borderBottomWidth: 1,
-  },
-  image: {
-    height: 200,
-    width: "100%",
-    borderRadius: 10,
-  },
-  text: {
-    fontSize: 18,
-    paddingTop: 10,
-  },
-  modalBackground: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalContainer: {
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    padding: 20,
-    width: "85%",
-    maxHeight: "80%",
-    elevation: 5,
-  },
-  imageContainer: {
-    position: "relative",
-    marginBottom: 15,
-  },
-  modalImage: {
-    width: "100%",
-    height: 180,
-    borderRadius: 10,
-  },
-  imageDate: {
-    position: "absolute",
-    bottom: 8,
-    left: 10,
-    fontSize: 12,
-    color: "#fff",
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-  },
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 10,
-  },
-  modalDescription: {
-    fontSize: 15,
-    textAlign: "justify",
-    color: "#333",
-  },
-});
-
 export default List;
+
